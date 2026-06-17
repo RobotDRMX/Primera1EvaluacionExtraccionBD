@@ -1,0 +1,117 @@
+{
+  "varianza": {
+    "umbral": 1.0,
+    "varianzas": {
+      "duracion_meses": 14.9952,
+      "monto_contrato_moneda_sin_iva": 97155626547844.78,
+      "anio_inicio": 0.0,
+      "mes_inicio": 6.3103,
+      "no": 8885.5
+    },
+    "seleccionadas": [
+      "duracion_meses",
+      "monto_contrato_moneda_sin_iva",
+      "mes_inicio",
+      "no"
+    ],
+    "descartadas": [
+      "anio_inicio"
+    ]
+  },
+  "pearson": {
+    "correlaciones": {
+      "duracion_meses": 0.1572,
+      "no": -0.1241,
+      "mes_inicio": -0.1009,
+      "anio_inicio": null
+    },
+    "p_values": {
+      "duracion_meses": {
+        "r": 0.1572,
+        "p_value": 0.0044
+      },
+      "anio_inicio": {
+        "r": null,
+        "p_value": null
+      },
+      "mes_inicio": {
+        "r": -0.1009,
+        "p_value": 0.0688
+      },
+      "no": {
+        "r": -0.1241,
+        "p_value": 0.025
+      }
+    },
+    "alta_correlacion_entre_features": [
+      [
+        "mes_inicio",
+        "no",
+        0.9295
+      ]
+    ]
+  },
+  "chi2": {
+    "tipo_procedimiento_cat": {
+      "chi2": 163.2393,
+      "p_value": 0.0,
+      "grados_libertad": 9,
+      "significativa": true
+    },
+    "anio_inicio": {
+      "chi2": 0.0,
+      "p_value": 1.0,
+      "grados_libertad": 0,
+      "significativa": false
+    },
+    "mes_inicio": {
+      "chi2": 92.1848,
+      "p_value": 0.0,
+      "grados_libertad": 27,
+      "significativa": true
+    }
+  },
+  "random_forest": {
+    "importancias": {
+      "no": 0.7805,
+      "duracion_meses": 0.1145,
+      "tipo_proc_enc": 0.0591,
+      "mes_inicio": 0.0458,
+      "anio_inicio": 0.0
+    },
+    "umbral": 0.05,
+    "seleccionadas": [
+      "no",
+      "duracion_meses",
+      "tipo_proc_enc"
+    ],
+    "descartadas": [
+      "mes_inicio",
+      "anio_inicio"
+    ]
+  },
+  "decision_final": {
+    "columnas_conservadas": [
+      "no",
+      "nombre_proyecto",
+      "tipo_procedimiento_cat",
+      "contrato",
+      "inicio_vigencia",
+      "fin_vigencia",
+      "duracion_meses",
+      "mes_inicio",
+      "monto_contrato_moneda_sin_iva",
+      "proveedor"
+    ],
+    "columnas_descartadas": [
+      "tipo_procedimiento",
+      "anio_inicio",
+      "monto_cuartil"
+    ],
+    "justificacion": {
+      "tipo_procedimiento": "Reemplazada por tipo_procedimiento_cat (version categorica simplificada)",
+      "anio_inicio": "Varianza efectiva nula (todos 2025); chi2 no significativo",
+      "monto_cuartil": "Variable auxiliar creada para la prueba chi2, no parte del dataset final"
+    }
+  }
+}

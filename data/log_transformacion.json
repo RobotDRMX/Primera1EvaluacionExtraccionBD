@@ -1,0 +1,84 @@
+[
+  {
+    "paso": "PASO-0",
+    "descripcion": "Carga del dataset original",
+    "filas_afectadas": 326,
+    "timestamp": "2026-06-17T16:29:42.149699",
+    "muestra_antes": "326 filas, 11 columnas"
+  },
+  {
+    "paso": "PASO-1",
+    "descripcion": "Eliminacion de columna '_id' (redundante con 'no')",
+    "filas_afectadas": 1,
+    "timestamp": "2026-06-17T16:29:42.150924",
+    "muestra_antes": "Columnas: _id, no, ...",
+    "muestra_despues": "Columna '_id' eliminada"
+  },
+  {
+    "paso": "PASO-2",
+    "descripcion": "Reemplazo de 'sin dato' por NaN e imputacion",
+    "filas_afectadas": 1,
+    "timestamp": "2026-06-17T16:29:42.156134",
+    "muestra_antes": "proveedor: 'sin dato' en fila 121",
+    "muestra_despues": "proveedor: 'PROVEEDOR DESCONOCIDO' en fila 121"
+  },
+  {
+    "paso": "PASO-3",
+    "descripcion": "Normalizacion de formato del numero de contrato",
+    "filas_afectadas": 10,
+    "timestamp": "2026-06-17T16:29:42.161769",
+    "muestra_antes": "Ejemplos: 'CA-390-AD-N-A-PE-009 25', 'CS-380-AD-N-A-PE-019-25', 'CS-331-CM-N-A-PE-002/2025'",
+    "muestra_despues": "Formato estandar: 'PREFIJO-NUM/YY'"
+  },
+  {
+    "paso": "PASO-4",
+    "descripcion": "Normalizacion de nombres de proveedor (puntuacion y mayusculas)",
+    "filas_afectadas": 20,
+    "timestamp": "2026-06-17T16:29:42.166572",
+    "muestra_antes": "'COMERCIALIZADORA ELECTROPURA, S. DE R.L. DE C.V.'",
+    "muestra_despues": "'COMERCIALIZADORA ELECTROPURA S DE RL DE CV'"
+  },
+  {
+    "paso": "PASO-5",
+    "descripcion": "Normalizacion de tipo_procedimiento y creacion de categoria simplificada",
+    "filas_afectadas": 3,
+    "timestamp": "2026-06-17T16:29:42.169004",
+    "muestra_antes": "'Adjudicacion Directa', 'Adjudicación Directa'",
+    "muestra_despues": "'Adjudicación Directa (Sin Calificador)'"
+  },
+  {
+    "paso": "PASO-6",
+    "descripcion": "Parsing de fechas y derivacion de anio_inicio y mes_inicio",
+    "filas_afectadas": 326,
+    "timestamp": "2026-06-17T16:29:42.175420"
+  },
+  {
+    "paso": "PASO-7",
+    "descripcion": "Eliminacion de registros duplicados",
+    "filas_afectadas": 0,
+    "timestamp": "2026-06-17T16:29:42.177375",
+    "muestra_antes": "Filas: 326",
+    "muestra_despues": "Filas: 326"
+  },
+  {
+    "paso": "PASO-8",
+    "descripcion": "Eliminacion de columna 'moneda' (varianza cero: 100% MXN)",
+    "filas_afectadas": 326,
+    "timestamp": "2026-06-17T16:29:42.178271"
+  },
+  {
+    "paso": "PASO-9",
+    "descripcion": "Correccion de errores ortograficos en nombre_proyecto",
+    "filas_afectadas": 19,
+    "timestamp": "2026-06-17T16:29:42.181326",
+    "muestra_antes": "'Regoion', 'Inmubles', 'Aquisición', 'Desconcetradas'",
+    "muestra_despues": "'Región', 'Inmuebles', 'Adquisición', 'Desconcentradas'"
+  },
+  {
+    "paso": "PASO-10",
+    "descripcion": "Exportacion del dataset limpio",
+    "filas_afectadas": 326,
+    "timestamp": "2026-06-17T16:29:42.189336",
+    "muestra_despues": "Archivo: dataset_clean.csv | Filas: 326 | Columnas: 12"
+  }
+]
